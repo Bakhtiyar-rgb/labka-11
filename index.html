@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>B2B Bank</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Inter, Arial;
+  background:#f4f6f9;
+}
+
+.sidebar {
+  width:240px;
+  height:100vh;
+  background:#fff;
+  position:fixed;
+  padding:20px;
+  border-right:1px solid #ddd;
+}
+
+.sidebar h2 {margin-bottom:20px;}
+
+.sidebar button {
+  width:100%;
+  padding:12px;
+  border:none;
+  background:none;
+  text-align:left;
+  cursor:pointer;
+  border-radius:8px;
+}
+
+.sidebar button:hover {background:#eef3ff;}
+
+.main {
+  margin-left:260px;
+  padding:20px;
+}
+
+.screen {display:none;}
+.active {display:block;}
+
+.card {
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:15px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+button.main-btn {
+  background:#4f7cff;
+  color:white;
+  border:none;
+  padding:12px 18px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+button.main-btn:hover {background:#3b63e0;}
+
+button.red {background:#ff4d4d;}
+button.green {background:#4caf50;}
+
+input {
+  padding:10px;
+  width:250px;
+  margin-bottom:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+}
+
+td {
+  padding:12px;
+  border-bottom:1px solid #eee;
+}
+
+tr:hover {background:#f7f9fc;}
+
+.badge {
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:12px;
+}
+
+.wait {background:#fff3cd;}
+.done {background:#d4edda;}
+.error {background:#f8d7da;}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>B2B Bank</h2>
+
+<button onclick="show('dashboard')">Дашборд</button>
+<button onclick="show('payments')">Платежи</button>
+<button onclick="show('create')">Создать платеж</button>
+<button onclick="show('approval')">Подпись</button>
+<button onclick="show('history')">История</button>
+
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="screen active">
+<h1>Платежный календарь</h1>
+
+<div class="card">
+<b>Платежи сегодня:</b> 12<br>
+<b>Ожидают подписи:</b> 4
+</div>
+
+<button class="main-btn" onclick="show('payments')">Перейти к платежам</button>
+</div>
+
+<!-- PAYMENTS -->
+<div id="payments" class="screen">
+<h1>Список платежей</h1>
+
+<div class="card">
+<table>
+<tr>
+<td>PL-101</td>
+<td>ТОО Alpha</td>
+<td>1 200 000 ₸</td>
+<td><span class="badge wait">Ожидает</span></td>
+<td><button onclick="openDetails()">Открыть</button></td>
+</tr>
+
+<tr>
+<td>PL-102</td>
+<td>ТОО Beta</td>
+<td>300 000 ₸</td>
+<td><span class="badge done">Выполнен</span></td>
+<td><button onclick="openDetails()">Открыть</button></td>
+</tr>
+</table>
+</div>
+
+<button class="main-btn" onclick="show('create')">+ Новый платеж</button>
+</div>
+
+<!-- CREATE -->
+<div id="create" class="screen">
+<h1>Создание платежа</h1>
+
+<div class="card">
+<input placeholder="Получатель"><br>
+<input id="amount" placeholder="Сумма"><br>
+
+<button class="main-btn" onclick="send()">Отправить</button>
+<button class="main-btn red" onclick="show('limit')">Проверка лимита</button>
+</div>
+</div>
+
+<!-- DETAILS -->
+<div id="details" class="screen">
+<h1>Карточка платежа</h1>
+
+<div class="card">
+<p><b>Компания:</b> ТОО Alpha</p>
+<p><b>Сумма:</b> 1 200 000 ₸</p>
+
+<button class="main-btn" onclick="show('approval')">На подпись</button>
+</div>
+</div>
+
+<!-- APPROVAL -->
+<div id="approval" class="screen">
+<h1>Контролер (подпись)</h1>
+
+<div class="card">
+<p>Платеж ожидает проверки</p>
+
+<button class="main-btn green" onclick="sign()">Подписать</button>
+<button class="main-btn red" onclick="show('details')">Отклонить</button>
+</div>
+</div>
+
+<!-- LIMIT -->
+<div id="limit" class="screen">
+<h1>Ошибка лимита</h1>
+
+<div class="card">
+<p>❌ Превышен лимит!</p>
+
+<button class="main-btn" onclick="show('create')">Назад</button>
+</div>
+</div>
+
+<!-- HISTORY -->
+<div id="history" class="screen">
+<h1>История платежей</h1>
+
+<div class="card">
+<p id="result">Нет операций</p>
+</div>
+</div>
+
+</div>
+
+<script>
+
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'))
+document.getElementById(id).classList.add('active')
+}
+
+function openDetails(){
+show('details')
+}
+
+function send(){
+let amount = document.getElementById('amount').value
+
+if(amount > 5000000){
+show('limit')
+}else{
+alert("Отправлено контролеру")
+show('approval')
+}
+}
+
+function sign(){
+document.getElementById('result').innerText="Платеж успешно подписан"
+show('history')
+}
+
+</script>
+
+</body>
+</html>
